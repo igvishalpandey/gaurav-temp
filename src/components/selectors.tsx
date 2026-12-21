@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
+import { industryOptions } from "@/data/site";
+import { productCategories, products, tiers } from "@/data/products";
+import { LeadForm } from "./lead-form";
+
+export function HomeLead() {
+  const [intent, setIntent] = useState<"consultation" | "quote">("consultation");
+  return <div>
+    <div className="filter-row form-filter" aria-label="Enquiry type">
+      <button type="button" aria-pressed={intent === "consultation"} onClick={() => setIntent("consultation")}>Consultation</button>
+      <button type="button" aria-pressed={intent === "quote"} onClick={() => setIntent("quote")}>Request a quote</button>
+    </div>
+    <LeadForm key={intent} intent={intent} />
+  </div>;
+}
+
+export function ProductCatalog() {
+  const [category, setCategory] = useState<typeof productCategories[number]>("Software");
+  return <>
+    <div className="filter-row" aria-label="Product category">{productCategories.map((item) => (
+      <button key={item} type="button" aria-pressed={item === category} onClick={() => setCategory(item)}>{item}</button>
+    ))}</div>
+    <div className="card-grid catalog-grid">{products.filter((product) => product.category === category).map((product) => (
+      <Link className="content-card catalog-card" href={`/products/${product.slug}/`} key={product.slug}>
+        <p className="eyebrow">{product.category}</p><h3>{product.name}</h3><p>{product.description}</p><ArrowUpRight size={20} aria-hidden />
+      </Link>
+    ))}</div>
+    <noscript><p>Browse all product profiles:</p><ul>{products.map((product) => <li key={product.slug}><Link href={`/products/${product.slug}/`}>{product.name}</Link></li>)}</ul></noscript>
+  </>;
+}
+
+export function TierPreview() {
+  const [active, setActive] = useState<keyof typeof tiers>("Growth");
+  return <div className="demo-panel">
+    <p className="eyebrow">Example plan</p>
+    <div className="filter-row">{(Object.keys(tiers) as (keyof typeof tiers)[]).map((tier) => (
+      <button type="button" key={tier} aria-pressed={active === tier} onClick={() => setActive(tier)}>{tier}</button>
+    ))}</div>
+    <ul className="check-list">{tiers[active].map((item) => <li key={item}><Check size={17} aria-hidden />{item}</li>)}</ul>
+  </div>;
+}
+
+export function IndustrySelector() {
+  const [selected, setSelected] = useState(industryOptions[0]);
+  return <>
+    <div className="filter-row" aria-label="Industries">{industryOptions.map((option) => (
+      <button key={option.value} type="button" aria-pressed={selected.value === option.value} onClick={() => setSelected(option)}>{option.label}</button>
+    ))}</div>
+    <div className="content-card industry-detail" aria-live="polite"><div><h3>{selected.label}</h3><p>{selected.text}</p></div>
+      <ul className="check-list">{selected.tasks.map((task) => <li key={task}><Check size={17} aria-hidden />{task}</li>)}</ul>
+    </div>
+  </>;
+}
