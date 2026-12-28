@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { brand } from "@/data/site";
 
-export const alt = "Codexure — websites, apps and automation";
+export const alt = `${brand} — websites, apps and automation`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

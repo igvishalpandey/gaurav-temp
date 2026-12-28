@@ -5,7 +5,7 @@ export const siteOrigin = new URL(process.env.SITE_URL ?? "http://localhost:3000
 
 export function pageMetadata(title: string, description: string, path: string, index = true): Metadata {
   return {
-    title,
+    title: path === "/" ? { absolute: `${title} | ${brand}` } : title,
     description,
     alternates: { canonical: path },
     openGraph: { title: `${title} | ${brand}`, description, url: path, type: "website", siteName: brand },

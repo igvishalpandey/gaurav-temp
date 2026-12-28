@@ -20,7 +20,7 @@ export function ProjectGallery({ selected }: { selected?: Project }) {
   return <div>
     <noscript>{selected && <article className="project-deep-link">
       <p className="eyebrow">{selected.category} · Concept</p><h2>{selected.title}</h2><p className="lead">{selected.summary}</p>
-      <Action href={`/services/?project=${selected.id}#enquiry`}>Start a similar project</Action>
+      <Action href={`/services/?project=${selected.id}#enquiry`}>Book a consultation</Action>
     </article>}</noscript>
     <div className="filter-row" aria-label="Project categories">
       {["All", ...projectCategories].map((label) => {
@@ -43,7 +43,7 @@ export function ProjectGallery({ selected }: { selected?: Project }) {
         <div className="dialog-copy">
           <p className="eyebrow">{project.category} · Concept</p><h2 id="project-title">{project.title}</h2>
           <p className="lead">{project.summary}</p><p className="project-type">{project.type}</p>
-          <Action href={`/services/?project=${project.id}#enquiry`}>Start a similar project</Action>
+          <Action href={`/services/?project=${project.id}#enquiry`}>Book a consultation</Action>
         </div>
       </article>}
     </dialog>

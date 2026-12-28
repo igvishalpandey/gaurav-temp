@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowUpRight, Command } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { brand, regions } from "@/data/site";
 import { SiteNavigation } from "./site-navigation";
 
 export function Brand() {
-  return <Link className="brand" href="/" aria-label={`${brand} home`}><span className="brand-mark"><Command size={21} aria-hidden /></span><span>codexure</span></Link>;
+  return <Link className="brand" href="/" aria-label={`${brand} home`}><Image src="/images/digitalpreneurship.png" width={200} height={50} alt={brand} unoptimized /></Link>;
 }
 
 export function Header() {
@@ -22,7 +23,7 @@ export function Footer() {
         <div className="footer-grid">
           <div><Brand /><p>Websites, apps and automation.<br />Designed around how you work.</p></div>
           <nav aria-label="Explore"><h2>Explore</h2><Link href="/our-story/">Our Story</Link><Link href="/services/">Services</Link><Link href="/projects/">Projects</Link><Link href="/products/">Products</Link><Link href="/ai-agents/">AI automation</Link></nav>
-          <nav aria-label="Regional services"><h2>Regional services</h2>{Object.entries(regions).map(([path, region]) => <Link href={`/${path}/`} key={path}>{region.label}</Link>)}</nav>
+          <nav aria-label="Areas we serve"><h2>Areas we serve</h2>{Object.entries(regions).map(([path, region]) => <Link href={`/${path}/`} key={path}>{region.label}</Link>)}</nav>
           <div className="footer-contact"><h2>Get in touch</h2><Link href="/contact/">Start a project <ArrowUpRight size={14} aria-hidden /></Link>
             {email && <a href={`mailto:${email}`}>{email}</a>}
             {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>}

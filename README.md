@@ -1,6 +1,12 @@
-# Codexure
+# Digitalpreneurship
 
-A standalone Next.js agency site inspired by the navigation and enquiry journeys in the Codexure audit. Codexure is the working brand. The portfolio records are illustrative concepts, and the product and regional copy is original. Replace them with approved business content before launch.
+Next.js agency website for small businesses in India and worldwide. All 17 portfolio entries are illustrative concepts. Client work stays confidential.
+
+## Before launch
+
+- Confirm ownership of contact@digitalpreneurship.com and 8882998055 before setting STUDIO_EMAIL and STUDIO_PHONE. Configure WhatsApp separately only if confirmed.
+- Verify SITE_URL, LEAD_WEBHOOK_URL and LEAD_WEBHOOK_TOKEN and test delivery to the intended team.
+- Complete the privacy draft with the legal operator, hosting and intake providers, retention period, privacy email and deletion process. Obtain legal review before publishing.
 
 ## Run locally
 
