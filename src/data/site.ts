@@ -1,8 +1,8 @@
 export const brand = "Digitalpreneurship";
 
 export const navigation = [
-  { title: "Our Story", href: "/our-story/" },
   { title: "Services", href: "/services/" },
+  { title: "Our Story", href: "/our-story/" },
   { title: "Our Work", href: "/projects/" },
   { title: "Products", href: "/products/" },
   { title: "Contact", href: "/contact/" },

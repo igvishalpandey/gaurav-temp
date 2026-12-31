@@ -19,9 +19,9 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        <div className="footer-invite"><h2>What can we build for you?</h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
+        <div className="footer-invite"><h2>What are your marketing goals?</h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
         <div className="footer-grid">
-          <div><Brand /><p>Websites, apps and automation.<br />Designed around how you work.</p></div>
+          <div><Brand /><p>Digital marketing & automation.<br />Designed around how you work.</p></div>
           <nav aria-label="Explore"><h2>Explore</h2><Link href="/our-story/">Our Story</Link><Link href="/services/">Services</Link><Link href="/projects/">Projects</Link><Link href="/products/">Products</Link><Link href="/ai-agents/">AI automation</Link></nav>
           <nav aria-label="Areas we serve"><h2>Areas we serve</h2>{Object.entries(regions).map(([path, region]) => <Link href={`/${path}/`} key={path}>{region.label}</Link>)}</nav>
           <div className="footer-contact"><h2>Get in touch</h2><Link href="/contact/">Start a project <ArrowUpRight size={14} aria-hidden /></Link>

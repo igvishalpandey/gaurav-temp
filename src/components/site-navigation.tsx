@@ -19,10 +19,10 @@ export function SiteNavigation() {
   ));
   return <>
     <nav className="desktop-nav" aria-label="Main">{links}</nav>
-    <button className="action header-action" onClick={() => inquiry.current?.showModal()}>Inquire now <ArrowUpRight size={16} aria-hidden /></button>
+    <button className="action header-action" onClick={() => inquiry.current?.showModal()}>Request a consultation <ArrowUpRight size={16} aria-hidden /></button>
     <dialog ref={inquiry} className="project-dialog inquiry" aria-labelledby="inquiry-title">
       <button className="dialog-close" aria-label="Close inquiry" onClick={() => inquiry.current?.close()}><X /></button>
-      <h2 id="inquiry-title">Start a project</h2>
+      <h2 id="inquiry-title">Request a consultation</h2>
       <HomeLead />
     </dialog>
     <div className="mobile-navigation" onKeyDown={(event) => {
@@ -32,7 +32,7 @@ export function SiteNavigation() {
         {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
       </button>
       <nav className="mobile-menu" id="mobile-menu" aria-label="Main" hidden={!open}>
-        {links}<button className="action" onClick={() => { setOpen(false); inquiry.current?.showModal(); }}>Inquire now <ArrowUpRight size={16} aria-hidden /></button>
+        {links}<button className="action" onClick={() => { setOpen(false); inquiry.current?.showModal(); }}>Request a consultation <ArrowUpRight size={16} aria-hidden /></button>
       </nav>
     </div>
   </>;
