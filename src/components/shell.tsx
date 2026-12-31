@@ -1,3 +1,5 @@
+import { Schema } from "./schema";
+import { siteOrigin } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
@@ -43,11 +45,17 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
 export { Action } from "./shell-actions";
 
 export function Breadcrumb({ label, parent }: { label: string; parent?: { label: string; href: string } }) {
+  const trail = [{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label, href: "" }];
   return <nav className="breadcrumb" aria-label="Breadcrumb"><ol>
     <li><Link href="/">Home</Link></li>
     {parent && <li><Link href={parent.href}>{parent.label}</Link></li>}
     <li aria-current="page">{label}</li>
-  </ol></nav>;
+  </ol>
+    <Schema value={{ "@type": "BreadcrumbList", itemListElement: trail.map(({ label, href }, index) => ({
+      "@type": "ListItem", position: index + 1, name: label,
+      ...(href && { item: new URL(href, siteOrigin).href }),
+    })) }} />
+  </nav>;
 }
 
 export function PageIntro({ label, title, children, actions, aside, parent }: {

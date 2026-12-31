@@ -8,7 +8,8 @@ import { siteOrigin } from "@/lib/metadata";
 export const metadata: Metadata = {
   metadataBase: siteOrigin,
   title: { default: brand, template: `%s | ${brand}` },
-  description: "A digital studio for websites, apps and business automation.",
+  description: "Digital marketing, technology and AI automation for growing businesses.",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -1,16 +1,18 @@
+import { BusinessSchema } from "@/components/schema";
 import { Action, PageIntro, SectionHeading, TextLink } from "@/components/shell";
 import { LeadForm } from "@/components/lead-form";
 import { serviceGroups } from "@/data/services";
 import { serviceOptions } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Services", "Explore digital marketing, automation, design, development, strategy and ongoing support.", "/services/");
+export const metadata = pageMetadata("Digital Marketing & Technology Services", "Explore digital marketing, automation, design, development, strategy and ongoing support.", "/services/");
 
 
 export default async function Services({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const { service } = await searchParams;
   const option = serviceOptions.find(({ value }) => value === service)?.value;
   return <>
+    <BusinessSchema services={serviceGroups.flatMap(group => group.items.map(item => item.title))} />
     <PageIntro label="Services" title="Digital marketing and technology services" actions={<><Action href="#enquiry">Talk to our team</Action><Action href="/products/" secondary>See our products</Action></>}>Explore services by business need, from reaching new customers to managing daily operations.</PageIntro>
     <div className="shell"><nav className="jump-nav" aria-label="Service groups">{serviceGroups.map(({ id, title }) => <a key={id} href={`#${id}`}>{title}</a>)}</nav></div>
     {serviceGroups.map((group, index) => <section key={group.id} id={group.id} className="section section-compact"><div className="shell service-chapter">

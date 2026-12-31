@@ -1,3 +1,4 @@
+import { BusinessSchema } from "@/components/schema";
 import { processSteps } from "@/data/review";
 import { clients, ClientLinks } from "@/components/client-links";
 import { serviceGroups } from "@/data/services";
@@ -22,6 +23,7 @@ const services = [
 
 export default function Home() {
   return <>
+    <BusinessSchema />
     <section className="studio-intro">
       <div className="shell focus-grid">
         <div>

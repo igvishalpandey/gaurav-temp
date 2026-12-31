@@ -2,7 +2,7 @@ import { HomeLead } from "@/components/selectors";
 import { Breadcrumb } from "@/components/shell";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Contact", "Book a consultation or discuss your project with Digitalpreneurship. Upfront quotes after scoping, serving India and worldwide.", "/contact/");
+export const metadata = pageMetadata("Contact", "Request a consultation about your marketing, website or automation needs.", "/contact/");
 
 export default function Contact() {
   const whatsapp = process.env.STUDIO_WHATSAPP?.replace(/\D/g, "");

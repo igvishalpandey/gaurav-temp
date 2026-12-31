@@ -1,7 +1,7 @@
 import { Action, PageIntro } from "@/components/shell";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Privacy", "How this site handles enquiry information.", "/privacy/", false);
+export const metadata = pageMetadata("Privacy", "How this site handles enquiry information.", "/privacy/");
 
 export default function Privacy() {
   return <>
