@@ -1,3 +1,4 @@
+import { privatePreview } from "@/lib/preview";
 import { WorkReel } from "@/components/work-reel";
 import { ArrowUpRight, Bot, Globe2, Layers3, Megaphone } from "lucide-react";
 import { Action, SectionHeading, TextLink } from "@/components/shell";
@@ -8,6 +9,8 @@ import { regions, steps } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("Digital Marketing & AI Automation Agency", "Explore digital marketing, websites, applications and AI automation for growing businesses in India.", "/");
+
+const summaries = [{"title": "Digital marketing", "text": "Reach people through search, social media and paid campaigns. Track which channels bring enquiries.", "label": "Explore digital marketing"}, {"title": "AI & automation", "text": "Route enquiries, schedule follow-ups and flag requests that need a person’s attention.", "label": "Explore AI & automation"}, {"title": "Websites & online stores", "text": "Make it easy for visitors to compare products, place orders or ask for a quote.", "label": "Explore websites & stores"}, {"title": "Web & mobile apps", "text": "Give customers a place to book services and help your team manage requests in one place.", "label": "Explore app development"}];
 
 const services = [
   { icon: Megaphone, title: "Digital marketing", text: "Explore search visibility, paid campaigns, social media planning and analytics.", href: "/services/#grow" },
@@ -43,9 +46,9 @@ export default function Home() {
 
     <section className="section" id="services"><div className="shell studio-services">
       <SectionHeading label="Our services" title="Everything your business needs to run and grow" />
-      <div>{services.map(({ title, text, href, icon: Icon }, index) => <details key={title} open={index === 0}>
+      <div>{services.map((item, index) => ({ ...item, label: `Explore ${item.title}`, ...(privatePreview ? summaries[index] : {}) })).map(({ title, text, href, icon: Icon, label }, index) => <details key={title} open={index === 0}>
         <summary><Icon aria-hidden size={26} />{title}</summary>
-        <p>{text}</p><TextLink href={href}>Explore {title}</TextLink>
+        <p>{text}</p><TextLink href={href}>{label}</TextLink>
       </details>)}</div>
     </div></section>
 

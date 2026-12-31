@@ -358,3 +358,5 @@ body:has(.inquiry[open]) { overflow: hidden; }
   .focus-grid h1 { font-size: min(10.9vw, 5rem); }
   .focus-art { max-width: 340px; justify-self: center; }
 }
+
+.review-banner { background: #141414; color: white; padding: 10px 16px; font-size: .85rem; text-align: center; }

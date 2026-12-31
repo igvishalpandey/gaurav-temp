@@ -1,3 +1,4 @@
+import { privatePreview } from "@/lib/preview";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer } from "@/components/shell";
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
+        {privatePreview && <aside className="review-banner">Private preview · Draft content awaiting verification · Use sample data only</aside>}
         <Header />
         <main id="main">{children}</main>
         <Footer />
