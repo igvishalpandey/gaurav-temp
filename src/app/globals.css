@@ -314,3 +314,8 @@ body:has(.inquiry[open]) { overflow: hidden; }
 .review-banner { background: #141414; color: white; padding: 10px 16px; font-size: .85rem; text-align: center; }
 .client-link { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 .client-link:hover { border-color: var(--color-accent); }
+
+.contact-details { display: grid; gap: 8px; margin-top: 18px; font-style: normal; overflow-wrap: anywhere; }
+.contact-details a { text-decoration: underline; text-underline-offset: 3px; }
+.form-note { font-size: .87rem; color: var(--color-muted); margin-bottom: 16px; }
+.form-note a { text-decoration: underline; }

@@ -61,10 +61,10 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
   try {
     const lead = { ...parsed.data, intent };
     const id = createHash("sha256").update(nonce.data).update(JSON.stringify(lead)).digest("hex");
-    const outcome = await deliverLead(id, lead);
+    await deliverLead(id, lead);
     return {
       status: "success",
-      detail: outcome === "preview" ? "Saved in this local preview." : "Your request was received. We’ll follow up by email.",
+      detail: "Local check passed. Nothing was sent or saved.",
     };
   } catch {
     return { status: "error", detail: "We couldn’t send your request. Your details are still here so you can try again." };

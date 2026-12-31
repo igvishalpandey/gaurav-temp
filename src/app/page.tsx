@@ -74,7 +74,7 @@ export default function Home() {
 
     <section className="section contact-section" id="contact"><div className="shell contact-grid">
       <SectionHeading label="Get in touch" title="Ready to discuss your project?">Tell us about your business and what you want to achieve.</SectionHeading>
-      <HomeLead />
+      <HomeLead review={privatePreview} />
     </div></section>
   </>;
 }

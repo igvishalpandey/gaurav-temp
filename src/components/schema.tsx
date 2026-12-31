@@ -1,3 +1,4 @@
+import { contact } from "@/lib/contact";
 import { siteOrigin } from "@/lib/metadata";
 import { brand } from "@/data/site";
 import { privatePreview } from "@/lib/preview";
@@ -15,6 +16,7 @@ export function BusinessSchema({ services }: { services?: string[] }) {
   })) }} />;
   return <Schema value={{
     "@type": "Organization", "@id": id, name: brand, url: siteOrigin.href,
+    email: contact?.email, telephone: contact?.phone, address: contact?.address, areaServed: "India",
     logo: new URL("/images/digitalpreneurship.png", siteOrigin).href,
   }} />;
 }

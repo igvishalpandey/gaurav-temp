@@ -40,6 +40,7 @@ export function LeadForm({ intent, initialOption = "" }: { intent: LeadIntent; i
     <input type="hidden" name="intent" value={intent} />
     <div className="honeypot" aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
     {state.status === "error" && <p className="form-error" tabIndex={-1} ref={status} role="alert">{state.detail}</p>}
+    <p className="form-note">Local test only. Use sample data. No request will be sent. <a href="/privacy/">Privacy</a></p>
     <div className="form-grid">
       <label>Full name *<input {...attributes("name")} autoComplete="name" maxLength={120} required />{error("name")}</label>
       <label>Email *<input {...attributes("email")} type="email" autoComplete="email" maxLength={254} required />{error("email")}</label>
@@ -49,6 +50,6 @@ export function LeadForm({ intent, initialOption = "" }: { intent: LeadIntent; i
       </select>{error("option")}</label>
     </div>
     <label className="message-field">{config.message} {config.messageRequired && "*"}<textarea {...attributes("message")} rows={4} maxLength={3000} required={config.messageRequired} />{error("message")}</label>
-    <button className="action" disabled={pending}>{pending ? "Sending…" : config.submit}<ArrowUpRight size={17} aria-hidden /></button>
+    <button className="action" disabled={pending}>{pending ? "Checking…" : config.submit}<ArrowUpRight size={17} aria-hidden /></button>
   </form>;
 }

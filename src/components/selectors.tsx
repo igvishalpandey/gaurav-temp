@@ -7,13 +7,14 @@ import { industryOptions } from "@/data/site";
 import { productCategories, products } from "@/data/products";
 import { LeadForm } from "./lead-form";
 
-export function HomeLead() {
+export function HomeLead({ review = false }: { review?: boolean }) {
   const [intent, setIntent] = useState<"consultation" | "quote">("consultation");
   return <div>
     <div className="filter-row form-filter" aria-label="Enquiry type">
       <button type="button" aria-pressed={intent === "consultation"} onClick={() => setIntent("consultation")}>Consultation</button>
       <button type="button" aria-pressed={intent === "quote"} onClick={() => setIntent("quote")}>Request a quote</button>
     </div>
+    {review && intent === "consultation" && <p className="form-note">Proposed scheduling message · Send your request and our team will contact you to arrange a time.</p>}
     <LeadForm key={intent} intent={intent} />
   </div>;
 }

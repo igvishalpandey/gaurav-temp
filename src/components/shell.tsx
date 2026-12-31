@@ -1,3 +1,4 @@
+import { ContactDetails } from "./contact-details";
 import { Schema } from "./schema";
 import { siteOrigin } from "@/lib/metadata";
 import Link from "next/link";
@@ -15,9 +16,6 @@ export function Header() {
 }
 
 export function Footer() {
-  const email = process.env.STUDIO_EMAIL;
-  const phone = process.env.STUDIO_PHONE;
-  const whatsapp = process.env.STUDIO_WHATSAPP;
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -27,9 +25,7 @@ export function Footer() {
           <nav aria-label="Explore"><h2>Explore</h2><Link href="/our-story/">Our Story</Link><Link href="/services/">Services</Link><Link href="/projects/">Projects</Link><Link href="/products/">Products</Link><Link href="/ai-agents/">AI automation</Link></nav>
           <nav aria-label="Areas we serve"><h2>Areas we serve</h2>{Object.entries(regions).map(([path, region]) => <Link href={`/${path}/`} key={path}>{region.label}</Link>)}</nav>
           <div className="footer-contact"><h2>Get in touch</h2><Link href="/contact/">Start a project <ArrowUpRight size={14} aria-hidden /></Link>
-            {email && <a href={`mailto:${email}`}>{email}</a>}
-            {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>}
-            {whatsapp && <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}>WhatsApp</a>}
+            <ContactDetails />
           </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {brand}</span><Link href="/privacy/">Privacy</Link></div>
