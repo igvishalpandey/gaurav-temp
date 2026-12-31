@@ -48,7 +48,7 @@ export const serviceOptions = [
   { value: "website", label: "Website and design" }, { value: "app", label: "Web or mobile app" },
   { value: "commerce", label: "E-commerce" }, { value: "automation", label: "AI and automation" },
   { value: "other", label: "Something else" },
-];
+] as const;
 
 export const industryOptions = [
   { value: "real-estate", label: "Real estate", text: "Collect listing questions, qualify enquiries and coordinate viewings.", tasks: ["Lead intake", "Viewing scheduling", "Team handoff"] },

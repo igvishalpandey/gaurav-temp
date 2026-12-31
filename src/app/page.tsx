@@ -12,7 +12,28 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("Digital Marketing & AI Automation Agency", "Explore digital marketing, websites, applications and AI automation for growing businesses in India.", "/");
 
-const summaries = [{"title": "Digital marketing", "text": "Reach people through search, social media and paid campaigns. Track which channels bring enquiries.", "label": "Explore digital marketing"}, {"title": "AI & automation", "text": "Route enquiries, schedule follow-ups and flag requests that need a person’s attention.", "label": "Explore AI & automation"}, {"title": "Websites & online stores", "text": "Make it easy for visitors to compare products, place orders or ask for a quote.", "label": "Explore websites & stores"}, {"title": "Web & mobile apps", "text": "Give customers a place to book services and help your team manage requests in one place.", "label": "Explore app development"}];
+const summaries = [
+  {
+    "title": "Digital marketing",
+    "text": "Reach people through search, social media and paid campaigns. Track which channels bring enquiries.",
+    "label": "Explore digital marketing"
+  },
+  {
+    "title": "AI & automation",
+    "text": "Route enquiries, schedule follow-ups and flag requests that need a person’s attention.",
+    "label": "Explore AI & automation"
+  },
+  {
+    "title": "Websites & online stores",
+    "text": "Make it easy for visitors to compare products, place orders or ask for a quote.",
+    "label": "Explore websites & stores"
+  },
+  {
+    "title": "Web & mobile apps",
+    "text": "Give customers a place to book services and help your team manage requests in one place.",
+    "label": "Explore app development"
+  }
+];
 
 const services = [
   { icon: Megaphone, title: "Digital marketing", text: "Explore search visibility, paid campaigns, social media planning and analytics.", href: "/services/#grow" },
@@ -22,13 +43,18 @@ const services = [
 ];
 
 export default function Home() {
+  const cards = services.map((item, index) => ({
+    ...item,
+    label: `Explore ${item.title}`,
+    ...(privatePreview ? summaries[index] : {}),
+  }));
   return <>
     <BusinessSchema />
     <section className="studio-intro">
       <div className="shell focus-grid">
         <div>
-          <h1>Your business.<br /><em>Our digital focus.</em></h1>
-          <p>Customised digital marketing, technology and AI automation for growing businesses across India.</p>
+          <h1>{privatePreview ? "Your business." : "Digital marketing"}<br /><em>{privatePreview ? "Our digital focus." : "for growing teams."}</em></h1>
+          <p>{privatePreview ? "Customised digital marketing, technology and AI automation for growing businesses across India." : "Explore marketing, web development and AI automation for your business."}</p>
           <div className="action-row">
             <Action href="#contact">Request a consultation</Action>
             <TextLink href="#services">Explore services</TextLink>
@@ -48,7 +74,7 @@ export default function Home() {
 
     <section className="section" id="services"><div className="shell studio-services">
       <SectionHeading label="Our services" title="Everything your business needs to run and grow" />
-      <div>{services.map((item, index) => ({ ...item, label: `Explore ${item.title}`, ...(privatePreview ? summaries[index] : {}) })).map(({ title, text, href, icon: Icon, label }, index) => <details key={title} open={index === 0}>
+      <div>{cards.map(({ title, text, href, icon: Icon, label }, index) => <details key={title} open={index === 0}>
         <summary><Icon aria-hidden size={26} />{title}</summary>
         <p>{text}</p><TextLink href={href}>{label}</TextLink>
       </details>)}</div>
@@ -73,7 +99,7 @@ export default function Home() {
     </div></section>
 
     <section className="section contact-section" id="contact"><div className="shell contact-grid">
-      <SectionHeading label="Get in touch" title="Ready to discuss your project?">Tell us about your business and what you want to achieve.</SectionHeading>
+      <SectionHeading label="Get in touch" title={privatePreview ? "Your growth starts here" : "Ready to discuss your project?"}>Tell us about your business and what you want to achieve.</SectionHeading>
       <HomeLead review={privatePreview} />
     </div></section>
   </>;

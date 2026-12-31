@@ -8,7 +8,7 @@ import { navigation } from "@/data/site";
 
 import { HomeLead } from "./selectors";
 
-export function SiteNavigation() {
+export function SiteNavigation({ review }: { review: boolean }) {
   const [open, setOpen] = useState(false);
   const inquiry = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -20,10 +20,10 @@ export function SiteNavigation() {
   return <>
     <nav className="desktop-nav" aria-label="Main">{links}</nav>
     <button className="action header-action" onClick={() => inquiry.current?.showModal()}>Request a consultation <ArrowUpRight size={16} aria-hidden /></button>
-    <dialog ref={inquiry} className="project-dialog inquiry" aria-labelledby="inquiry-title">
+    <dialog onClose={() => { if (toggle.current?.offsetWidth) toggle.current.focus(); }} ref={inquiry} className="project-dialog inquiry" aria-labelledby="inquiry-title">
       <button className="dialog-close" aria-label="Close inquiry" onClick={() => inquiry.current?.close()}><X /></button>
       <h2 id="inquiry-title">Request a consultation</h2>
-      <HomeLead />
+      <HomeLead review={review} />
     </dialog>
     <div className="mobile-navigation" onKeyDown={(event) => {
       if (event.key === "Escape" && open) { setOpen(false); toggle.current?.focus(); }

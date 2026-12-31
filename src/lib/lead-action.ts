@@ -1,5 +1,6 @@
 "use server";
 
+import { enquiryOptions } from "@/data/services";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { deliverLead } from "./lead-delivery";
@@ -38,6 +39,7 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
 
   const intent = intentResult.data;
   const config = leadFields[intent];
+  const options = intent === "service" ? enquiryOptions : config.options;
   const schema = z.object({
     name: z.string().trim().min(1, "Enter your name.").max(120, "Use 120 characters or fewer."),
     email: z.string().trim().max(254, "Use 254 characters or fewer.").pipe(z.email("Enter a valid email address.")).transform((value) => value.toLowerCase()),
@@ -45,7 +47,7 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
       if (!value) return !config.phoneRequired;
       return /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g, "").length >= 7 && value.replace(/\D/g, "").length <= 15;
     }, "Enter a valid phone number."),
-    option: z.string().refine((value) => value ? config.options.some((option) => option.value === value) : !config.optionRequired, `Select a valid ${config.option.toLowerCase()}.`),
+    option: z.string().refine((value) => value ? options.some((option) => option.value === value) : !config.optionRequired, `Select a valid ${config.option.toLowerCase()}.`),
     message: z.string().trim().min(config.messageRequired ? 1 : 0, "Add a few details about your enquiry.").max(3000, "Use 3,000 characters or fewer."),
   });
   const parsed = schema.safeParse(Object.fromEntries(fields.map((field) => [field, data.get(field) ?? ""])));

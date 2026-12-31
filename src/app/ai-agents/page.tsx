@@ -18,10 +18,10 @@ const capabilities = [
 
 const faqs = [
   ["What should we automate first?", "Start with a frequent, well-defined task that has clear rules and an owner who can review how it works."],
-  ["Can this connect to our existing tools?", "We review available APIs and exports during discovery and confirm which connections are practical."],
+  ["Can this connect to our existing tools?", "Available APIs and exports determine which connections are practical."],
   ["How does my team stay in control?", "Define what the workflow may do and keep human review for sensitive decisions or ambiguous cases."],
   ["What happens if a request falls outside the workflow?", "The workflow can route the request, context and reason for escalation to the appropriate person."],
-  ["Which languages are supported?", "Language coverage depends on the content, channel and workflow. We test the languages agreed during discovery."],
+  ["Which languages are supported?", "Language coverage depends on the content, channel and workflow. Discuss language requirements during discovery."],
   ["How much does a first workflow cost?", "Request a consultation to discuss the workflow and integrations."],
 ];
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { brand, regions } from "@/data/site";
+import { privatePreview } from "@/lib/preview";
 import { SiteNavigation } from "./site-navigation";
 
 export function Brand() {
@@ -12,7 +13,14 @@ export function Brand() {
 }
 
 export function Header() {
-  return <header className="site-header"><div className="shell header-row"><Brand /><SiteNavigation /></div></header>;
+  return <header className="site-header">
+    {/* Keep the source PNG intact. Its opaque black matte hides the near-black wordmark. */}
+    <svg width="0" height="0" aria-hidden="true" className="absolute">
+      <filter id="wordmark-matte" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 0 29 0 0" />
+      </filter>
+    </svg>
+    <div className="shell header-row"><Brand /><SiteNavigation review={privatePreview} /></div></header>;
 }
 
 export function Footer() {

@@ -19,8 +19,8 @@
 
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--color-canvas); color: var(--color-ink); font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; font-size: 16px; line-height: 1.55; }
-h1, h2, h3 { margin: 0; font-weight: 720; line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
-h1 { font-size: clamp(2.65rem, 6.4vw, 5.55rem); line-height: 1.015; letter-spacing: -.062em; }
+h1, h2, h3 { margin: 0; font-weight: 650; line-height: 1.14; letter-spacing: -.04em; text-wrap: balance; }
+h1 { font-size: clamp(2.65rem, 6.4vw, 5.55rem); line-height: 1.015; letter-spacing: -.055em; }
 h2 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
 h3 { font-size: clamp(1.2rem, 1.7vw, 1.55rem); letter-spacing: -.032em; }
 p { margin: 0; }
@@ -224,13 +224,11 @@ p.form-error { margin-bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 /* Studio homepage */
 .site-header .action, .studio-intro .action { border-radius: 100px; padding-inline: 22px; }
-.studio-intro { text-align: center; padding-top: clamp(48px, 6vw, 100px); }
-.studio-intro h1 { font-size: clamp(2.4rem, 8vw, 8rem); line-height: .98; }
 .studio-intro em { font-family: Georgia, serif; color: var(--color-accent); font-weight: 400; letter-spacing: -.065em; }
 .studio-intro p { max-width: 555px; margin: 24px auto; color: var(--color-muted); font-size: clamp(1rem, 1.4vw, 1.22rem); line-height: 1.5; text-wrap: balance; }
 .studio-intro .action { min-height: 54px; }
@@ -247,10 +245,9 @@ p.form-error { margin-bottom: 12px; }
 body:has(.inquiry[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .studio-services { grid-template-columns: 1fr; gap: 28px; }
-  .studio-intro h1 { font-size: 10.8vw; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .studio-intro > .shell, .inquiry[open] { animation: studio-enter .65s ease-out both; }
+  .inquiry[open] { animation: studio-enter .65s ease-out both; }
   @keyframes studio-enter { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
   @supports (animation-timeline: view()) {
     .studio-services { animation: studio-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
@@ -285,9 +282,9 @@ body:has(.inquiry[open]) { overflow: hidden; }
   .service-chapter .section-heading { position: static; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .page-intro > .shell { animation: studio-enter .48s ease-out both; }
+
   @supports (animation-timeline: view()) {
-    .studio-numbers dd, .footer-invite, .service-chapter .content-card { animation: studio-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+    .studio-numbers dd { animation: studio-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
   }
 }
 
@@ -301,7 +298,7 @@ body:has(.inquiry[open]) { overflow: hidden; }
 
 .studio-intro { text-align: left; padding: 0; border-bottom: 1px solid var(--line); }
 .focus-grid { display: grid; grid-template-columns: 1.42fr 1fr; align-items: center; gap: 2%; padding-block: clamp(54px, 7vw, 108px); }
-.focus-grid h1 { font-size: clamp(3rem, 6.15vw, 5.85rem); line-height: 1.03; }
+.focus-grid h1 { font-size: clamp(3rem, 5.9vw, 5.65rem); line-height: 1.03; }
 .focus-grid p { margin: 26px 0; text-wrap: pretty; max-width: 44ch; }
 .focus-grid .action-row { gap: 22px; }
 .focus-art { width: 100%; color: var(--color-accent); }
@@ -319,3 +316,16 @@ body:has(.inquiry[open]) { overflow: hidden; }
 .contact-details a { text-decoration: underline; text-underline-offset: 3px; }
 .form-note { font-size: .87rem; color: var(--color-muted); margin-bottom: 16px; }
 .form-note a { text-decoration: underline; }
+
+.focus-grid > *, .intro-split > *, .split > *, .contact-grid > *, .service-chapter > * { min-width: 0; }
+h1, h2, h3, .agent-demo, .studio-numbers dt, .form-panel { overflow-wrap: anywhere; }
+.brand img { filter: url(#wordmark-matte); }
+.mobile-menu { max-height: calc(100dvh - 72px); overflow-y: auto; }
+@media (max-width: 540px) {
+  .page-intro h1 { font-size: min(10vw, 2.65rem); }
+  .process-grid, .process-grid.three { grid-template-columns: 1fr; }
+  .studio-numbers dl { flex-wrap: wrap; }
+  .studio-numbers dl div { flex: 1 1 70px; }
+  .agent-demo li { flex-wrap: wrap; }
+  .agent-demo li span { margin-left: 0; }
+}
