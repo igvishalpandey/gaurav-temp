@@ -1,10 +1,13 @@
+import { SpinSculpture } from "@/components/studio-motion";
+import Image from "next/image";
+import Link from "next/link";
 import { BusinessSchema } from "@/components/schema";
 import { processSteps } from "@/data/review";
 import { clients, ClientLinks } from "@/components/client-links";
 import { serviceGroups } from "@/data/services";
 import { products } from "@/data/products";
 import { privatePreview } from "@/lib/preview";
-import { ArrowUpRight, Bot, Globe2, Layers3, Megaphone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CodeXml, Compass, Cpu, ShieldCheck, Bot, Globe2, Layers3, Megaphone } from "lucide-react";
 import { Action, SectionHeading, TextLink } from "@/components/shell";
 import { HomeLead } from "@/components/selectors";
 import { regions } from "@/data/site";
@@ -42,6 +45,14 @@ const services = [
   { icon: Layers3, title: "Web & mobile apps", text: "Custom portals, booking systems and apps designed around how your team works.", href: "/services/?service=app#enquiry" },
 ];
 
+const disciplines = [
+  { icon: Megaphone, title: "Digital marketing", id: "grow" },
+  { icon: Cpu, title: "AI & automation", id: "automate" },
+  { icon: CodeXml, title: "Development", id: "build" },
+  { icon: Compass, title: "Strategy", id: "plan" },
+  { icon: ShieldCheck, title: "Support", id: "support" },
+];
+
 export default function Home() {
   const cards = services.map((item, index) => ({
     ...item,
@@ -53,27 +64,34 @@ export default function Home() {
     <section className="studio-intro">
       <div className="shell focus-grid">
         <div>
-          <h1>{privatePreview ? "Your business." : "Digital marketing"}<br /><em>{privatePreview ? "Our digital focus." : "for growing teams."}</em></h1>
+          <div className="hero-label">Digital agency <span /> India</div>
+          <h1>{privatePreview
+            ? <><span>Your business.</span>{" "}<span>Our digital</span>{" "}<em>focus.</em></>
+            : <><span>Digital</span>{" "}<span>marketing for</span>{" "}<em>growing teams.</em></>}</h1>
           <p>{privatePreview ? "Customised digital marketing, technology and AI automation for growing businesses across India." : "Explore marketing, web development and AI automation for your business."}</p>
           <div className="action-row">
             <Action href="#contact">Request a consultation</Action>
-            <TextLink href="#services">Explore services</TextLink>
+            <a className="jump-services" href="#services">Explore services <ArrowDown size={17} aria-hidden /></a>
           </div>
         </div>
-        <svg className="focus-art" viewBox="0 0 480 460" aria-hidden="true">
-          <g transform="rotate(-32 240 230)">
-            {Array.from({ length: 19 }, (_, i) => (
-              <ellipse key={i} cx={176 + i * 7} cy="230" rx={143 - i * 3.7} ry={203 - i * 6.2}
-                fill="none" stroke="currentColor" strokeWidth={2 + i * .22} />
-            ))}
-            <circle cx="308" cy="230" r="56" fill="#141414" />
-          </g>
-        </svg>
+        <SpinSculpture>
+          <Image src="/images/studio-knot.webp" alt="" width={1360} height={1360} preload unoptimized draggable={false} />
+        </SpinSculpture>
       </div>
     </section>
+    <nav className="disciplines" aria-label="Explore service categories">
+      <div className="shell">
+        {disciplines.map(({icon: Icon, title, id}) =>
+          <Link key={id} href={`/services/#${id}`}><Icon aria-hidden size={25} strokeWidth={1.6} />{title}</Link>
+        )}
+      </div>
+    </nav>
 
     <section className="section" id="services"><div className="shell studio-services">
-      <SectionHeading label="Our services" title="Everything your business needs to run and grow" />
+      <div>
+        <SectionHeading label="Our services" title="Everything your business needs to run and grow" />
+        <Action href="/services/" secondary>All services</Action>
+      </div>
       <div>{cards.map(({ title, text, href, icon: Icon, label }, index) => <details key={title} open={index === 0}>
         <summary><Icon aria-hidden size={26} />{title}</summary>
         <p>{text}</p><TextLink href={href}>{label}</TextLink>
@@ -92,7 +110,7 @@ export default function Home() {
       </div></section>
     </>}
 
-    <section className="section"><div className="shell">
+    <section className="section process-band"><div className="shell">
       <div className="section-row"><SectionHeading label="Process" title="How we work" /><TextLink href="/our-story/">Our story</TextLink></div>
       <ol className="process-grid">{processSteps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       <div className="region-strip"><div><p className="eyebrow">Areas we serve</p><h3>Explore our service areas</h3></div><div className="region-links">{Object.entries(regions).map(([path, region]) => <a href={`/${path}/`} key={path}>{path === "delhi" ? "Delhi (GK & Hauz Khas)" : region.label}<ArrowUpRight size={15} aria-hidden /></a>)}</div></div>

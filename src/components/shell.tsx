@@ -1,3 +1,4 @@
+import { ReadingProgress } from "./studio-motion";
 import { ContactDetails } from "./contact-details";
 import { Schema } from "./schema";
 import { siteOrigin } from "@/lib/metadata";
@@ -20,14 +21,14 @@ export function Header() {
         <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 0 29 0 0" />
       </filter>
     </svg>
-    <div className="shell header-row"><Brand /><SiteNavigation review={privatePreview} /></div></header>;
+    <div className="shell header-row"><Brand /><SiteNavigation review={privatePreview} /></div><ReadingProgress /></header>;
 }
 
 export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        <div className="footer-invite"><h2>What are your marketing goals?</h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
+        <div className="footer-invite"><h2>What are your <em>marketing goals?</em></h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
         <div className="footer-grid">
           <div><Brand /><p>Digital marketing & automation.<br />Designed around how you work.</p></div>
           <nav aria-label="Explore"><h2>Explore</h2><Link href="/our-story/">Our Story</Link><Link href="/services/">Services</Link><Link href="/projects/">Projects</Link><Link href="/products/">Products</Link><Link href="/ai-agents/">AI automation</Link></nav>

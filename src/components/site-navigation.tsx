@@ -19,7 +19,7 @@ export function SiteNavigation({ review }: { review: boolean }) {
   ));
   return <>
     <nav className="desktop-nav" aria-label="Main">{links}</nav>
-    <button className="action header-action" onClick={() => inquiry.current?.showModal()}>Request a consultation <ArrowUpRight size={16} aria-hidden /></button>
+    <button className="action header-action" onClick={() => inquiry.current?.showModal()}>Let’s talk <ArrowUpRight size={16} aria-hidden /></button>
     <dialog onClose={() => { if (toggle.current?.offsetWidth) toggle.current.focus(); }} ref={inquiry} className="project-dialog inquiry" aria-labelledby="inquiry-title">
       <button className="dialog-close" aria-label="Close inquiry" onClick={() => inquiry.current?.close()}><X /></button>
       <h2 id="inquiry-title">Request a consultation</h2>
@@ -32,7 +32,7 @@ export function SiteNavigation({ review }: { review: boolean }) {
         {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
       </button>
       <nav className="mobile-menu" id="mobile-menu" aria-label="Main" hidden={!open}>
-        {links}<button className="action" onClick={() => { setOpen(false); inquiry.current?.showModal(); }}>Request a consultation <ArrowUpRight size={16} aria-hidden /></button>
+        {links}<button className="action" onClick={() => { setOpen(false); inquiry.current?.showModal(); }}>Let’s talk <ArrowUpRight size={16} aria-hidden /></button>
       </nav>
     </div>
   </>;
