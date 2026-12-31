@@ -1,10 +1,10 @@
+import { clients, ClientLinks } from "@/components/client-links";
+import { serviceGroups } from "@/data/services";
+import { products } from "@/data/products";
 import { privatePreview } from "@/lib/preview";
-import { WorkReel } from "@/components/work-reel";
 import { ArrowUpRight, Bot, Globe2, Layers3, Megaphone } from "lucide-react";
 import { Action, SectionHeading, TextLink } from "@/components/shell";
 import { HomeLead } from "@/components/selectors";
-import { ProjectCard } from "@/components/project-card";
-import { projectCategories, projects } from "@/data/projects";
 import { regions, steps } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -41,7 +41,6 @@ export default function Home() {
           </g>
         </svg>
       </div>
-      <WorkReel />
     </section>
 
     <section className="section" id="services"><div className="shell studio-services">
@@ -52,16 +51,17 @@ export default function Home() {
       </details>)}</div>
     </div></section>
 
-    <section className="studio-numbers"><div className="shell">
-      <div><p className="eyebrow">Inside the portfolio</p><h2>Explore our concepts</h2></div>
-      <dl>{[[projects.length, "Design concepts"], [projectCategories.length, "Industries"], [services.length, "Core services"]].map(([value, label]) =>
-        <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    </div></section>
-
-    <section className="section tint"><div className="shell">
-      <div className="section-row"><SectionHeading label="Project gallery" title="Illustrative concepts" /><TextLink href="/projects/">View all projects</TextLink></div>
-      <div className="project-grid">{projects.slice(0, 6).map((project) => <ProjectCard key={project.id} project={project} />)}</div>
-    </div></section>
+    {privatePreview && <>
+      <section className="studio-numbers"><div className="shell">
+        <div><p className="eyebrow">Draft totals</p><h2>Our work and services</h2></div>
+        <dl>{[[clients.length, "Featured clients"], [serviceGroups.flatMap(group => group.items).length, "Digital services"], [products.length, "Business solutions"]].map(([value, label]) =>
+          <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      </div></section>
+      <section className="section tint"><div className="shell">
+        <div className="section-row"><SectionHeading label="Pending permission" title="Selected client links" /><TextLink href="/projects/">View all clients</TextLink></div>
+        <ClientLinks limit={6} />
+      </div></section>
+    </>}
 
     <section className="section"><div className="shell">
       <div className="section-row"><SectionHeading label="Process" title="How we work" /><TextLink href="/our-story/">Our story</TextLink></div>

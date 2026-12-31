@@ -1,9 +1,10 @@
+import { privatePreview } from "@/lib/preview";
 import Image from "next/image";
 import { Action, PageIntro, SectionHeading } from "@/components/shell";
 import { steps } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Our story", "How Digitalpreneurship builds websites, apps and workflows with upfront quotes, on-time delivery and clear reporting.", "/our-story/");
+export const metadata = pageMetadata("Our story", "Explore our approach to planning, design, marketing and automation.", "/our-story/");
 
 export default function Story() {
   return <>
@@ -14,9 +15,9 @@ export default function Story() {
       <SectionHeading label="Our process" title="How we work together" />
       <ol className="process-grid">{steps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
     </section>
-    <section className="section tint"><div className="shell split">
-      <SectionHeading title="Inside a client portal">Explore Clearpath, an illustrative concept showing how we organize requests, updates and files. Real client work stays confidential.</SectionHeading>
-      <div className="split-action"><Action href="/projects/?project=clearpath#work">See Clearpath</Action></div>
-    </div></section>
+    {privatePreview && <section className="section tint"><div className="shell split">
+      <SectionHeading title="Explore our client portfolio" />
+      <Action href="/projects/">Explore our work</Action>
+    </div></section>}
   </>;
 }

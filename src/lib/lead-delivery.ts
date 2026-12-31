@@ -3,7 +3,7 @@ import { mkdir, writeFile, link, unlink } from "node:fs/promises";
 import { join } from "node:path";
 import type { FieldName, LeadIntent } from "./lead-fields";
 
-type Lead = Record<FieldName, string> & { intent: LeadIntent; project?: string };
+type Lead = Record<FieldName, string> & { intent: LeadIntent };
 
 export async function deliverLead(id: string, lead: Lead) {
   const webhook = process.env.LEAD_WEBHOOK_URL;

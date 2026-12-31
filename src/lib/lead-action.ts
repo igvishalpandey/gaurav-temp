@@ -2,7 +2,6 @@
 
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { projects } from "@/data/projects";
 import { deliverLead } from "./lead-delivery";
 import { leadFields, leadIntents, type FieldName, type LeadState } from "./lead-fields";
 
@@ -33,8 +32,7 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
 
   const intentResult = z.enum(leadIntents).safeParse(data.get("intent"));
   const nonce = z.uuid().safeParse(data.get("requestId"));
-  const project = data.get("project");
-  if (!intentResult.success || !nonce.success || (project && !projects.some(({ id }) => id === project))) {
+  if (!intentResult.success || !nonce.success) {
     return { status: "error", detail: "Refresh the page and try again." };
   }
 
@@ -61,7 +59,7 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
   if (!reserveAttempt(emailHash)) return { status: "error", detail: "Too many attempts. Try again in a minute." };
 
   try {
-    const lead = { ...parsed.data, intent, ...(typeof project === "string" && project ? { project } : {}) };
+    const lead = { ...parsed.data, intent };
     const id = createHash("sha256").update(nonce.data).update(JSON.stringify(lead)).digest("hex");
     const outcome = await deliverLead(id, lead);
     return {

@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { submitLead } from "@/lib/lead-action";
 import { leadFields, type FieldName, type LeadIntent } from "@/lib/lead-fields";
 
-export function LeadForm({ intent, initialOption = "", project }: { intent: LeadIntent; initialOption?: string; project?: string }) {
+export function LeadForm({ intent, initialOption = "" }: { intent: LeadIntent; initialOption?: string }) {
   const config = leadFields[intent];
   const uid = useId();
   const [state, action, pending] = useActionState(submitLead, { status: "idle" });
@@ -38,7 +38,6 @@ export function LeadForm({ intent, initialOption = "", project }: { intent: Lead
     action(data);
   }}>
     <input type="hidden" name="intent" value={intent} />
-    {project && <input type="hidden" name="project" value={project} />}
     <div className="honeypot" aria-hidden="true"><label>Website<input name="website" autoComplete="off" tabIndex={-1} /></label></div>
     {state.status === "error" && <p className="form-error" tabIndex={-1} ref={status} role="alert">{state.detail}</p>}
     <div className="form-grid">
