@@ -28,7 +28,7 @@ function reserveAttempt(email: string) {
 }
 
 export async function submitLead(_previous: LeadState, data: FormData): Promise<LeadState> {
-  if (data.get("website")) return { status: "success", detail: "Your request was received." };
+  if (data.get("website")) return { status: "success", outcome: "bot", detail: "Your request was received." };
 
   const intentResult = z.enum(leadIntents).safeParse(data.get("intent"));
   const nonce = z.uuid().safeParse(data.get("requestId"));
@@ -61,9 +61,9 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
   try {
     const lead = { ...parsed.data, intent };
     const id = createHash("sha256").update(nonce.data).update(JSON.stringify(lead)).digest("hex");
-    await deliverLead(id, lead);
+    const outcome = await deliverLead(id, lead);
     return {
-      status: "success",
+      status: "success", outcome,
       detail: "Local check passed. Nothing was sent or saved.",
     };
   } catch {

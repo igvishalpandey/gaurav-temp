@@ -19,18 +19,20 @@ export function LeadForm({ intent, initialOption = "" }: { intent: LeadIntent; i
 
   if (state.status === "success") return <div className="form-panel form-success"><p ref={status} tabIndex={-1} role="status"><strong>{state.detail}</strong></p></div>;
 
+  const errors = state.status === "error" ? state.errors : undefined;
+
   function attributes(name: FieldName) {
     return {
       id: `${uid}-${name}`, name, value: values[name],
-      "aria-invalid": Boolean(state.errors?.[name]),
-      "aria-describedby": state.errors?.[name] ? `${uid}-${name}-error` : undefined,
+      "aria-invalid": Boolean(errors?.[name]),
+      "aria-describedby": errors?.[name] ? `${uid}-${name}-error` : undefined,
       onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         setValues((previous) => ({ ...previous, [name]: event.target.value }));
       },
     };
   }
 
-  const error = (name: FieldName) => state.errors?.[name] && <small className="form-error" id={`${uid}-${name}-error`}>{state.errors[name]}</small>;
+  const error = (name: FieldName) => errors?.[name] && <small className="form-error" id={`${uid}-${name}-error`}>{errors[name]}</small>;
 
   return <form className="form-panel" action={(data) => {
     requestId.current ||= crypto.randomUUID();

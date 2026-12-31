@@ -16,4 +16,7 @@ export const leadFields = {
 }>;
 
 export type FieldName = "name" | "email" | "phone" | "option" | "message";
-export type LeadState = { status: "idle" | "error" | "success"; detail?: string; errors?: Partial<Record<FieldName, string>> };
+export type LeadState =
+  | { status: "idle" }
+  | { status: "error"; detail: string; errors?: Partial<Record<FieldName, string>> }
+  | { status: "success"; outcome: "preview" | "bot" | "delivered"; detail: string };
