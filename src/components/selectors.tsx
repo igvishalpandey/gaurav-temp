@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { industryOptions } from "@/data/site";
-import { productCategories, products, tiers } from "@/data/products";
+import { productCategories, products } from "@/data/products";
 import { LeadForm } from "./lead-form";
 
 export function HomeLead() {
@@ -18,7 +18,7 @@ export function HomeLead() {
   </div>;
 }
 
-export function ProductCatalog() {
+export function ProductCatalog({ descriptions }: { descriptions: Record<string, string> }) {
   const [category, setCategory] = useState<typeof productCategories[number]>("Software");
   return <>
     <div className="filter-row" aria-label="Product category">{productCategories.map((item) => (
@@ -26,14 +26,14 @@ export function ProductCatalog() {
     ))}</div>
     <div className="card-grid catalog-grid">{products.filter((product) => product.category === category).map((product) => (
       <Link className="content-card catalog-card" href={`/products/${product.slug}/`} key={product.slug}>
-        <p className="eyebrow">{product.category}</p><h3>{product.name}</h3><p>{product.description}</p><ArrowUpRight size={20} aria-hidden />
+        <p className="eyebrow">{product.category}</p><h3>{product.name}</h3>{descriptions[product.slug] && <p>{descriptions[product.slug]}</p>}<ArrowUpRight size={20} aria-hidden />
       </Link>
     ))}</div>
-    <noscript><p>Browse all product profiles:</p><ul>{products.map((product) => <li key={product.slug}><Link href={`/products/${product.slug}/`}>{product.name}</Link></li>)}</ul></noscript>
+    <nav className="jump-nav" aria-label="All product profiles">{products.map((product) => <Link key={product.slug} href={`/products/${product.slug}/`}>{product.name}</Link>)}</nav>
   </>;
 }
 
-export function TierPreview() {
+export function TierPreview({ tiers }: { tiers: Record<string, string[]> }) {
   const [active, setActive] = useState<keyof typeof tiers>("Growth");
   return <div className="demo-panel">
     <p className="eyebrow">Example plan</p>

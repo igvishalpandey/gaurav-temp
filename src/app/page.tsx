@@ -1,3 +1,4 @@
+import { processSteps } from "@/data/review";
 import { clients, ClientLinks } from "@/components/client-links";
 import { serviceGroups } from "@/data/services";
 import { products } from "@/data/products";
@@ -5,7 +6,7 @@ import { privatePreview } from "@/lib/preview";
 import { ArrowUpRight, Bot, Globe2, Layers3, Megaphone } from "lucide-react";
 import { Action, SectionHeading, TextLink } from "@/components/shell";
 import { HomeLead } from "@/components/selectors";
-import { regions, steps } from "@/data/site";
+import { regions } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("Digital Marketing & AI Automation Agency", "Explore digital marketing, websites, applications and AI automation for growing businesses in India.", "/");
@@ -65,7 +66,7 @@ export default function Home() {
 
     <section className="section"><div className="shell">
       <div className="section-row"><SectionHeading label="Process" title="How we work" /><TextLink href="/our-story/">Our story</TextLink></div>
-      <ol className="process-grid">{steps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+      <ol className="process-grid">{processSteps.map((step, index) => <li key={step.title}><span>0{index + 1}</span><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
       <div className="region-strip"><div><p className="eyebrow">Areas we serve</p><h3>Explore our service areas</h3></div><div className="region-links">{Object.entries(regions).map(([path, region]) => <a href={`/${path}/`} key={path}>{path === "delhi" ? "Delhi (GK & Hauz Khas)" : region.label}<ArrowUpRight size={15} aria-hidden /></a>)}</div></div>
     </div></section>
 

@@ -30,7 +30,7 @@ export const regions = {
   "india-worldwide": {
     label: "India & Worldwide",
     title: "Web, app & digital services worldwide",
-    intro: "Remote-ready digital delivery for small businesses across India and worldwide—clear scopes, upfront quotes and on-time milestones.",
+    intro: "Discuss remote website, application and automation requirements for your business in India or abroad.",
     focus: ["User flows and interactive prototypes", "Customer portals and mobile experiences", "Back-office tools and integrations"],
   },
 } as const;

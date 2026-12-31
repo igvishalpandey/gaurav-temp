@@ -23,8 +23,8 @@ export default async function RegionPage({ params }: { params: Promise<{ region:
   const { region } = await params;
   const record = getRegion(region);
   return <>
-    <PageIntro label={record.label} title={record.title} actions={<><Action href="/services/#enquiry">Discuss a project</Action><Action href="/services/" secondary>All services</Action></>}>{record.intro}</PageIntro>
+    <PageIntro label={record.label} title={record.title} actions={<><Action href="/services/#enquiry">Discuss a project</Action><Action href="/services/#grow" secondary>Digital marketing</Action></>}>{record.intro}</PageIntro>
     <section className="section"><div className="shell"><SectionHeading title="Where we can help" /><ul className="card-grid">{record.focus.map((item) => <li className="content-card" key={item}><h3>{item}</h3></li>)}</ul></div></section>
-    <section className="section contact-section"><div className="shell split"><SectionHeading title="Bring us your brief" /><div><Action href="/services/#enquiry">Start an enquiry</Action></div></div></section>
+    <section className="section contact-section"><div className="shell split"><SectionHeading title="Bring us your brief" /><div><div className="action-row"><Action href="/services/#enquiry">Start an enquiry</Action><Action href="/services/" secondary>All services</Action></div></div></div></section>
   </>;
 }
