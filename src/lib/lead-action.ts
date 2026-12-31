@@ -1,8 +1,8 @@
 "use server";
 
+import { enquiryOptions } from "@/data/services";
 import { createHash } from "node:crypto";
 import { z } from "zod";
-import { projects } from "@/data/projects";
 import { deliverLead } from "./lead-delivery";
 import { leadFields, leadIntents, type FieldName, type LeadState } from "./lead-fields";
 
@@ -29,17 +29,17 @@ function reserveAttempt(email: string) {
 }
 
 export async function submitLead(_previous: LeadState, data: FormData): Promise<LeadState> {
-  if (data.get("website")) return { status: "success", detail: "Your request was received." };
+  if (data.get("website")) return { status: "success", outcome: "bot", detail: "Your request was received." };
 
   const intentResult = z.enum(leadIntents).safeParse(data.get("intent"));
   const nonce = z.uuid().safeParse(data.get("requestId"));
-  const project = data.get("project");
-  if (!intentResult.success || !nonce.success || (project && !projects.some(({ id }) => id === project))) {
+  if (!intentResult.success || !nonce.success) {
     return { status: "error", detail: "Refresh the page and try again." };
   }
 
   const intent = intentResult.data;
   const config = leadFields[intent];
+  const options = intent === "service" ? enquiryOptions : config.options;
   const schema = z.object({
     name: z.string().trim().min(1, "Enter your name.").max(120, "Use 120 characters or fewer."),
     email: z.string().trim().max(254, "Use 254 characters or fewer.").pipe(z.email("Enter a valid email address.")).transform((value) => value.toLowerCase()),
@@ -47,7 +47,7 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
       if (!value) return !config.phoneRequired;
       return /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g, "").length >= 7 && value.replace(/\D/g, "").length <= 15;
     }, "Enter a valid phone number."),
-    option: z.string().refine((value) => value ? config.options.some((option) => option.value === value) : !config.optionRequired, `Select a valid ${config.option.toLowerCase()}.`),
+    option: z.string().refine((value) => value ? options.some((option) => option.value === value) : !config.optionRequired, `Select a valid ${config.option.toLowerCase()}.`),
     message: z.string().trim().min(config.messageRequired ? 1 : 0, "Add a few details about your enquiry.").max(3000, "Use 3,000 characters or fewer."),
   });
   const parsed = schema.safeParse(Object.fromEntries(fields.map((field) => [field, data.get(field) ?? ""])));
@@ -61,12 +61,12 @@ export async function submitLead(_previous: LeadState, data: FormData): Promise<
   if (!reserveAttempt(emailHash)) return { status: "error", detail: "Too many attempts. Try again in a minute." };
 
   try {
-    const lead = { ...parsed.data, intent, ...(typeof project === "string" && project ? { project } : {}) };
+    const lead = { ...parsed.data, intent };
     const id = createHash("sha256").update(nonce.data).update(JSON.stringify(lead)).digest("hex");
     const outcome = await deliverLead(id, lead);
     return {
-      status: "success",
-      detail: outcome === "preview" ? "Saved in this local preview." : "Your request was received. We’ll follow up by email.",
+      status: "success", outcome,
+      detail: "Local check passed. Nothing was sent or saved.",
     };
   } catch {
     return { status: "error", detail: "We couldn’t send your request. Your details are still here so you can try again." };

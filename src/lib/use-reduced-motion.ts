@@ -1,0 +1,16 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+const preference = "(prefers-reduced-motion: reduce)";
+
+function subscribe(notify: () => void) {
+  const query = window.matchMedia(preference);
+  query.addEventListener("change", notify);
+  return () => query.removeEventListener("change", notify);
+}
+
+// Keep controls inactive until hydration and follow preference changes without reloading.
+export function useReducedMotion() {
+  return useSyncExternalStore(subscribe, () => window.matchMedia(preference).matches, () => true);
+}
