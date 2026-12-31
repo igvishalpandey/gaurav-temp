@@ -2,7 +2,7 @@ import { Activity, ArrowDown, CheckCircle2, CircuitBoard, Mail, MessageSquare } 
 
 export function AgentDemo() {
   return <div className="agent-demo"><div className="agent-demo-head"><CircuitBoard size={20} aria-hidden /><span>Workflow monitor</span><small>Example</small></div>
-    <div className="agent-metrics"><span>Tasks handled<strong>248</strong></span><span>Avg. response<strong>12s</strong></span><span>Awaiting review<strong>3</strong></span></div>
+    <div className="agent-metrics"><span>Tasks handled<strong>—</strong></span><span>Avg. response<strong>—</strong></span><span>Awaiting review<strong>—</strong></span></div>
     <ul>
       <li><MessageSquare size={17} aria-hidden /> Customer intake <span><CheckCircle2 size={15} aria-hidden /> Received</span></li>
       <li><Mail size={17} aria-hidden /> Team handoff <span><CheckCircle2 size={15} aria-hidden /> Sent</span></li>

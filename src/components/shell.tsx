@@ -1,7 +1,11 @@
+import { ContactDetails } from "./contact-details";
+import { Schema } from "./schema";
+import { siteOrigin } from "@/lib/metadata";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { brand, regions } from "@/data/site";
+import { privatePreview } from "@/lib/preview";
 import { SiteNavigation } from "./site-navigation";
 
 export function Brand() {
@@ -9,25 +13,27 @@ export function Brand() {
 }
 
 export function Header() {
-  return <header className="site-header"><div className="shell header-row"><Brand /><SiteNavigation /></div></header>;
+  return <header className="site-header">
+    {/* Keep the source PNG intact. Its opaque black matte hides the near-black wordmark. */}
+    <svg width="0" height="0" aria-hidden="true" className="absolute">
+      <filter id="wordmark-matte" colorInterpolationFilters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 0 29 0 0" />
+      </filter>
+    </svg>
+    <div className="shell header-row"><Brand /><SiteNavigation review={privatePreview} /></div></header>;
 }
 
 export function Footer() {
-  const email = process.env.STUDIO_EMAIL;
-  const phone = process.env.STUDIO_PHONE;
-  const whatsapp = process.env.STUDIO_WHATSAPP;
   return (
     <footer className="site-footer">
       <div className="shell">
-        <div className="footer-invite"><h2>What can we build for you?</h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
+        <div className="footer-invite"><h2>What are your marketing goals?</h2><Link href="/contact/" className="action">Start a project <ArrowUpRight aria-hidden size={18} /></Link></div>
         <div className="footer-grid">
-          <div><Brand /><p>Websites, apps and automation.<br />Designed around how you work.</p></div>
+          <div><Brand /><p>Digital marketing & automation.<br />Designed around how you work.</p></div>
           <nav aria-label="Explore"><h2>Explore</h2><Link href="/our-story/">Our Story</Link><Link href="/services/">Services</Link><Link href="/projects/">Projects</Link><Link href="/products/">Products</Link><Link href="/ai-agents/">AI automation</Link></nav>
           <nav aria-label="Areas we serve"><h2>Areas we serve</h2>{Object.entries(regions).map(([path, region]) => <Link href={`/${path}/`} key={path}>{region.label}</Link>)}</nav>
           <div className="footer-contact"><h2>Get in touch</h2><Link href="/contact/">Start a project <ArrowUpRight size={14} aria-hidden /></Link>
-            {email && <a href={`mailto:${email}`}>{email}</a>}
-            {phone && <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>}
-            {whatsapp && <a href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}>WhatsApp</a>}
+            <ContactDetails />
           </div>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {brand}</span><Link href="/privacy/">Privacy</Link></div>
@@ -43,11 +49,17 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
 export { Action } from "./shell-actions";
 
 export function Breadcrumb({ label, parent }: { label: string; parent?: { label: string; href: string } }) {
+  const trail = [{ label: "Home", href: "/" }, ...(parent ? [parent] : []), { label, href: "" }];
   return <nav className="breadcrumb" aria-label="Breadcrumb"><ol>
     <li><Link href="/">Home</Link></li>
     {parent && <li><Link href={parent.href}>{parent.label}</Link></li>}
     <li aria-current="page">{label}</li>
-  </ol></nav>;
+  </ol>
+    <Schema value={{ "@type": "BreadcrumbList", itemListElement: trail.map(({ label, href }, index) => ({
+      "@type": "ListItem", position: index + 1, name: label,
+      ...(href && { item: new URL(href, siteOrigin).href }),
+    })) }} />
+  </nav>;
 }
 
 export function PageIntro({ label, title, children, actions, aside, parent }: {

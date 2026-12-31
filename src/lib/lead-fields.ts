@@ -11,9 +11,12 @@ export const leadFields = {
   product: { option: "Product", options: products.map(({ slug, name }) => ({ value: slug, label: name })), optionRequired: false, phoneRequired: false, message: "Tell us about your business", messageRequired: true, submit: "Request a consultation" },
   ai: { option: "Industry", options: industryOptions, optionRequired: false, phoneRequired: false, message: "What would you like to automate?", messageRequired: true, submit: "Request an AI consultation" },
 } satisfies Record<LeadIntent, {
-  option: string; options: { value: string; label: string }[]; optionRequired: boolean;
+  option: string; options: readonly { value: string; label: string }[]; optionRequired: boolean;
   phoneRequired: boolean; message: string; messageRequired: boolean; submit: string;
 }>;
 
 export type FieldName = "name" | "email" | "phone" | "option" | "message";
-export type LeadState = { status: "idle" | "error" | "success"; detail?: string; errors?: Partial<Record<FieldName, string>> };
+export type LeadState =
+  | { status: "idle" }
+  | { status: "error"; detail: string; errors?: Partial<Record<FieldName, string>> }
+  | { status: "success"; outcome: "preview" | "bot" | "delivered"; detail: string };

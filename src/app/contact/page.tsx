@@ -1,22 +1,20 @@
+import { ContactDetails } from "@/components/contact-details";
+import { privatePreview } from "@/lib/preview";
 import { HomeLead } from "@/components/selectors";
 import { Breadcrumb } from "@/components/shell";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Contact", "Book a consultation or discuss your project with Digitalpreneurship. Upfront quotes after scoping, serving India and worldwide.", "/contact/");
+export const metadata = pageMetadata("Contact", "Request a consultation about your marketing, website or automation needs.", "/contact/");
 
 export default function Contact() {
-  const whatsapp = process.env.STUDIO_WHATSAPP?.replace(/\D/g, "");
   return <section className="page-intro contact-section"><div className="shell">
     <Breadcrumb label="Contact" />
     <div className="contact-grid">
-      <div><h1>Let’s talk about your project.</h1>
-        <p className="lead">Book a consultation or share your goals to get a clear, upfront quote.</p>
-        <div className="action-row">
-          {process.env.STUDIO_EMAIL && <a className="text-link" href={`mailto:${process.env.STUDIO_EMAIL}`}>{process.env.STUDIO_EMAIL}</a>}
-          {whatsapp && <a className="action" href={`https://wa.me/${whatsapp}`}>Chat on WhatsApp ↗</a>}
-        </div>
+      <div><h1>{privatePreview ? "Your next chapter starts here." : "Let’s talk about your project."}</h1>
+        <p className="lead">{privatePreview ? "Share your business goals with us. Together, we will explore the right digital solutions for your next step." : "Request a consultation or share your project goals."}</p>
+        <ContactDetails />
       </div>
-      <HomeLead />
+      <HomeLead review={privatePreview} />
     </div>
   </div></section>;
 }

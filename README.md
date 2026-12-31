@@ -1,35 +1,34 @@
 # Digitalpreneurship
 
-Next.js agency website for small businesses in India and worldwide. All 17 portfolio entries are illustrative concepts. Client work stays confidential.
+Local website review on Node 24. Use `npm ci` if dependencies are missing. Both modes disable indexing, live delivery and analytics. Use synthetic form inputs only.
 
-## Before launch
-
-- Confirm ownership of contact@digitalpreneurship.com and 8882998055 before setting STUDIO_EMAIL and STUDIO_PHONE. Configure WhatsApp separately only if confirmed.
-- Verify SITE_URL, LEAD_WEBHOOK_URL and LEAD_WEBHOOK_TOKEN and test delivery to the intended team.
-- Complete the privacy draft with the legal operator, hosting and intake providers, retention period, privacy email and deletion process. Obtain legal review before publishing.
-
-## Run locally
+## Default mode
 
 ```sh
-npm ci
-npm run dev
+PRIVATE_PREVIEW=0 npm run dev -- --webpack --hostname 127.0.0.1
 ```
 
-Open `http://localhost:3000`. Node 24 LTS works with this project. The lockfile uses Next.js 16.4.5, the newest version available in the workspace cache. The planning audit found 16.5.1 on the public registry. Update and rebuild against the current stable patch when registry access is available.
+## Draft review
 
-Run `npm run build` for the production build or `npm run typecheck` for TypeScript. The build script selects webpack because this workspace denies the local socket Turbopack needs for its CSS worker.
+Stop the previous server with Ctrl+C, then run
 
-## Enquiries and publication
+```sh
+PRIVATE_PREVIEW=1 npm run dev -- --webpack --hostname 127.0.0.1
+```
 
-Copy `.env.example` to `.env.local` for deployment configuration. Set your production origin for canonical URLs and indexing, and enter contact channels the studio controls. The working privacy copy needs review against the operator’s hosting, form handling, privacy contacts and retention policy before deployment.
+Open http://127.0.0.1:3000/ and refresh after switching. The draft banner indicates review mode. The switch controls rendering and provides no authentication. Keep the server on loopback. Contact and client links point to real destinations. Do not submit personal information.
 
-Development enquiries write one private JSON record per submission in `.local-leads/`. Preview success explicitly says it is local. In a normal production build, the form requires an HTTPS webhook and bearer token. The receiver accepts JSON with the enquiry ID, intent, supplied contact fields, selected topic, message and optional project ID. Return 2xx only after intake has been accepted. Deduplicate the `Idempotency-Key` header. Keep the preview directory outside public assets and remove test records when no longer needed. Add a deployment-level rate limit (or shared limit store when running multiple instances) before exposing live lead collection. The built-in limiter is process-local.
+## Production-mode local checks
 
-The consultation forms collect requests. Scheduling availability can be connected if the studio has a calendar provider. There are no configured live recipients by default.
+```sh
+npm run typecheck
+node --test tests/*.test.mjs
+PRIVATE_PREVIEW=0 npm run build
+npm run start -- --hostname 127.0.0.1 --port 3419
+```
 
-## Visual assets
+The mode is fixed during the build. Rebuild with `PRIVATE_PREVIEW=1` for draft checks. A start-time change alone cannot switch a built site. Rebuild with 0 after reviewing drafts.
 
-The built-in imagegen tool created the original imagery in [public/images](public/images). All exports are WebP. The hero is decorative and the portfolio art illustrates fictitious project concepts.
+With the local server running on port 3419, run `node tests/site.cjs off` or `node tests/site.cjs on` in a second terminal. These optional browser tests require Playwright with Chromium available to Node, either locally or via NODE_PATH. They use only synthetic submissions and do not open external links.
 
-- [Glass-loop hero](public/images/glass-loop.webp). Prompt requested a square-format premium studio artwork with a floating rounded torus of layered translucent aqua glass, iridescent sage and emerald tints, dark forest-green backdrop, diagonal caustic light and cinematic shadows. No UI, people, lettering, logos or watermarks.
-- [Portfolio art](public/images). Prompt requested a full-bleed 3-by-2 photographic contact sheet featuring an architecture studio interior, warm stoneware, a lavender laptop workspace, charcoal technical sports equipment, a terracotta hotel interior and translucent green architectural cubes. The six tiles were cropped into individual exports.
+See [review notes](docs/UPGRADE_NOTES.md) for release dependencies.

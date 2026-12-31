@@ -1,16 +1,16 @@
-import { Action, PageIntro, SectionHeading } from "@/components/shell";
-import { ProjectGallery } from "@/components/project-gallery";
-import { projects } from "@/data/projects";
+import { Action, PageIntro } from "@/components/shell";
+import { clients, ClientLinks } from "@/components/client-links";
+import { privatePreview } from "@/lib/preview";
 import { pageMetadata } from "@/lib/metadata";
 
-export const metadata = pageMetadata("Projects", "Browse 17 illustrative website, app and e-commerce concepts across six industries by Digitalpreneurship.", "/projects/");
+export const metadata = pageMetadata("Our Work", "Discuss a project with our team or explore digital marketing, design and development services.", "/projects/");
 
-export default async function Projects({ searchParams }: { searchParams: Promise<{ project?: string }> }) {
-  const { project } = await searchParams;
-  const selected = projects.find(({ id }) => id === project);
+export default function Projects() {
   return <>
-    <PageIntro label="Projects" title="Explore what we can build">Browse website, store and app concepts across six industries. Real client work stays confidential—these show how we structure every build.</PageIntro>
-    <section id="work" className="section section-compact"><div className="shell"><ProjectGallery key={selected?.id ?? "all"} selected={selected} /></div></section>
-    <section className="section contact-section"><div className="shell split"><SectionHeading title="Have a project in mind?" /><div className="action-row"><Action href="/services/#enquiry">Talk to our team</Action><Action href="/services/" secondary>See our services</Action></div></div></section>
+    <PageIntro label="Our Work" title={privatePreview ? "Different brands. Shared ambitions." : "Have a project in mind?"}
+      actions={<><Action href="/services/#enquiry">Discuss a project</Action><Action href="/services/" secondary>Explore services</Action></>}>
+      {privatePreview ? "Proposed listings for review. Client permissions are pending." : "Tell us what you want to achieve and which services you’re interested in."}
+    </PageIntro>
+    {privatePreview && <section id="work" aria-label="Proposed clients" className="section shell"><p className="eyebrow">{clients.length} proposed client links</p><ClientLinks /></section>}
   </>;
 }
